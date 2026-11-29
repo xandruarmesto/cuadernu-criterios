@@ -1,0 +1,44 @@
+# Crea una release con cuadernu-criterios.html cada vez que cambia version.json.
+# El botón «Descargar» del aviso de actualización apunta a la última release.
+name: Publicar versión
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - version.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Leer version.json
+        id: v
+        run: |
+          nombre=$(jq -r .nombre version.json)
+          num=$(jq -r .num version.json)
+          build=$(jq -r .build version.json)
+          tag="$(echo "$nombre" | tr '[:upper:]' '[:lower:]')-$num"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "titulo=$nombre $num" >> "$GITHUB_OUTPUT"
+          jq -r .notas version.json > notas.txt
+          # Comprueba que el HTML lleva el mismo build que version.json
+          grep -q "build:$build," cuadernu-criterios.html || { echo "::error::El build del HTML no coincide con version.json ($build)"; exit 1; }
+
+      - name: Crear la release (si no existe)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then
+            echo "La release ${{ steps.v.outputs.tag }} ya existe; no se hace nada."
+          else
+            gh release create "${{ steps.v.outputs.tag }}" cuadernu-criterios.html \
+              --title "${{ steps.v.outputs.titulo }}" --notes-file notas.txt --latest
+          fi

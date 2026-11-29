@@ -25,7 +25,7 @@ La versión más reciente siempre se puede descargar aquí: [cuadernu-criterios.
 1. En el HTML, sube `VERSION.build` en 1 y actualiza `nombre`, `num` y `fecha`.
 2. Pon los mismos datos en `version.json`, con unas `notas` breves.
 3. Sube los dos archivos en el mismo commit.
-4. Crea una *release* (p. ej. `payares-262`) y adjunta `cuadernu-criterios.html` como archivo.
+4. Al subir el cambio, GitHub crea solo la *release* (p. ej. `payares-262`) con el HTML adjunto (ver `.github/workflows/release.yml`). Si el `build` del HTML y el de `version.json` no coinciden, no se publica y la pestaña *Actions* muestra el error.
 
 ## Contacto
 
