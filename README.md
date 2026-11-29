@@ -16,13 +16,16 @@ Indica la versión que usas (aparece en la propia herramienta, p. ej. *Payares 2
 
 La herramienta puede comprobar si hay una versión nueva consultando `version.json` en este repositorio (constante `UPDATE_URL` del HTML). Esa consulta solo descarga ese archivo y no envía ningún dato del alumnado, aunque el servidor ve la dirección IP de quien se conecta.
 
-Mientras el repositorio sea privado, `UPDATE_URL` queda vacía y las versiones nuevas se reparten a mano.
+Si hay una versión con un `build` mayor, la herramienta muestra un aviso con un botón para descargarla. El botón apunta siempre al archivo de la última *release* del repositorio.
+
+La versión más reciente siempre se puede descargar aquí: [cuadernu-criterios.html](https://github.com/xandruarmesto/cuadernu-criterios/releases/latest/download/cuadernu-criterios.html)
 
 ### Publicar una versión nueva
 
 1. En el HTML, sube `VERSION.build` en 1 y actualiza `nombre`, `num` y `fecha`.
 2. Pon los mismos datos en `version.json`, con unas `notas` breves.
 3. Sube los dos archivos en el mismo commit.
+4. Crea una *release* (p. ej. `payares-262`) y adjunta `cuadernu-criterios.html` como archivo.
 
 ## Contacto
 

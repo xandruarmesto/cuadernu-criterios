@@ -1820,8 +1820,8 @@ const A_RUB={
    UPDATE_URL: dirección pública de un version.json ({"build":2,"nombre":"Payares","num":2,"fecha":"2026-11-20","url":"https://…/cuaderno-criterios.html","notas":"…"}).
    Vacía = no se buscan actualizaciones. Dentro de claude.ai no se consulta (el artefacto se actualiza solo). */
 /* num = año (2 dígitos) + n.º de versión del mes: 261 = 2026, versión 1. */
-const VERSION={nombre:'Payares', num:261, build:1, fecha:'2026-11-16'};
-const UPDATE_URL='';
+const VERSION={nombre:'Payares', num:262, build:2, fecha:'2026-11-29'};
+const UPDATE_URL='https://raw.githubusercontent.com/xandruarmesto/cuadernu-criterios/main/version.json';
 const verTxt=()=>VERSION.nombre+' '+VERSION.num;
 async function buscaActualizacion(manual){
   if(!UPDATE_URL || (window.claude&&window.claude.use)) return;
